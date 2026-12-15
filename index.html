@@ -10,6 +10,10 @@
 <link rel="apple-touch-icon" href="assets/touch.png">
 <link rel="preload" href="assets/fonts/Alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شقتك">
 </head>
 <body>
 
@@ -138,5 +142,10 @@
 </footer>
 
 <script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
 </body>
 </html>
