@@ -1,15 +1,21 @@
 {
+  "id": "/shatak/app/",
   "name": "شقتك — اختار صح، واسكن براحتك",
   "short_name": "شقتك",
-  "description": "منصة عقارية للبيع والإيجار في الإسكندرية",
+  "description": "شقق للبيع والإيجار في إسكندرية — شركة شقتك للتسويق العقاري",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": ".",
-  "scope": ".",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#FFF9F0",
-  "theme_color": "#075B63",
+  "theme_color": "#0A3A47",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icons/icon-192.png",
