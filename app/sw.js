@@ -1,5 +1,15 @@
-const CACHE = 'shatak-v5';
-self.addEventListener('install', (e) => { self.skipWaiting(); });
+// شقتك service worker.
+// The app shell (index.html, app.js, app.css) is network-first so a deploy is
+// visible on the next load; hashed assets are cache-first so it stays fast.
+// The تحديث button deletes these caches and reloads, which forces a clean fetch.
+const CACHE = 'shatak-v6';
+const CORE = ['./', './index.html', './app.css', './app.js'];
+
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).catch(() => {}));
+});
+
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
@@ -7,14 +17,38 @@ self.addEventListener('activate', (e) => {
     await self.clients.claim();
   })());
 });
+
+const SHELL = ['', 'index.html', 'app.js', 'app.css', 'sw.js'];
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match('index.html')))
-  );
+  if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  if (u.origin !== location.origin) return;
+
+  const last = u.pathname.split('/').pop() || '';
+
+  if (req.mode === 'navigate' || SHELL.indexOf(last) >= 0) {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        const c = await caches.open(CACHE);
+        c.put(req, res.clone()).catch(() => {});
+        return res;
+      } catch (err) {
+        const hit = await caches.match(req);
+        return hit || (await caches.match('./index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  e.respondWith((async () => {
+    const hit = await caches.match(req);
+    if (hit) return hit;
+    const res = await fetch(req);
+    const c = await caches.open(CACHE);
+    c.put(req, res.clone()).catch(() => {});
+    return res;
+  })());
 });
