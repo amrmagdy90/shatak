@@ -35,8 +35,9 @@ p{margin:0 0 12px}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0)}
 .btn.sm{padding:8px 14px;font-size:12.5px}
-.btn-copper{background:var(--copper);color:#20160F;box-shadow:0 8px 20px -10px rgba(209,139,89,.9)}
-.btn-copper:hover{background:#DE9A67}
+.btn-copper{background:linear-gradient(180deg,#E4A76E,#D18B59);color:#20160F;border:1px solid #EBBE93;
+  box-shadow:0 10px 22px -12px rgba(209,139,89,.95)}
+.btn-copper:hover{background:linear-gradient(180deg,#EFB47C,#DE9A67)}
 .btn-ghost{border:1px solid rgba(255,249,240,.45);color:var(--cream)}
 .btn-ghost:hover{background:rgba(255,249,240,.08)}
 .btn-ghost.dark{border-color:rgba(7,91,99,.4);color:var(--teal)}
@@ -64,16 +65,15 @@ p{margin:0 0 12px}
 @media(min-width:860px){.nav{display:flex}.top .btn{margin-inline-start:0}}
 
 /* hero */
-.hero{background:var(--deep);color:var(--cream);padding:34px 0 46px;overflow:hidden}
+.hero{background:var(--deep);color:var(--cream);padding:22px 0 46px;overflow:hidden}
 .hero-in{display:grid;gap:22px}
 .kicker{font-size:11.5px;letter-spacing:.04em;color:var(--copper);margin:0 0 10px}
 .hero h1{color:#fff}
 .lead{color:rgba(255,249,240,.82);max-width:44ch;margin:14px 0 22px;font-size:14px}
 .hero-btns{display:flex;flex-wrap:wrap;gap:10px}
-.hero-art{order:-1;max-width:300px;margin:0 auto;position:relative}
-.hero-art:after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 48%,rgba(0,26,38,0) 42%,rgba(0,26,38,.45) 72%,#001A26 100%)}
-.hero-art img{border-radius:0;filter:saturate(1.02)}
+.hero-art{order:-1;max-width:300px;margin:6px auto 0;position:relative;padding:6px 4px}
+
+.hero-art img{display:block;width:100%;height:auto;border-radius:0}
 @media(min-width:860px){
   .hero{padding:56px 0 64px}
   .hero-in{grid-template-columns:1.1fr .9fr;align-items:center;gap:34px}
@@ -83,6 +83,7 @@ p{margin:0 0 12px}
 /* stats */
 .stats{background:var(--teal);color:var(--cream);padding:26px 0 22px}
 .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 10px;text-align:center}
+.stat .svc{display:block;font-size:17px;font-weight:700;color:var(--copper);letter-spacing:.01em}
 .stat .num{display:block;font-size:clamp(24px,5vw,32px);font-weight:700;color:var(--copper);line-height:1.2;font-variant-numeric:tabular-nums}
 .stat .lbl{font-size:12px;color:rgba(255,249,240,.9)}
 .stat .lbl sup{color:var(--copper);font-size:9px}
