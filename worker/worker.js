@@ -1,7 +1,9 @@
 // shatak-api worker
-// Admin auth: PIN lives ONLY in the Worker secret ADMIN_PIN (never in the public bundle).
-// Writes are per-listing (POST /listings, DELETE /listings/:id). /publish is kept for
-// older builds but authenticated and rate-limited the same way.
+// Admin auth: the PIN lives either in the ADMIN_PIN secret (first run) or, once the
+// admin changes it from the app, as a salted PBKDF2 hash in KV — never in the bundle.
+// Public surface: GET /listings, GET /contact (public fields only).
+// Admin surface (all PIN-checked, rate-limited): POST /auth, POST /admin/pin,
+// POST /admin/contact, POST /listings, DELETE /listings/:id, legacy POST /publish.
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -16,13 +18,18 @@ const json = (o, s) =>
     headers: { ...CORS, 'content-type': 'application/json; charset=utf-8' },
   });
 
-const KEY = 'listings';
+const KEY_LIST = 'listings';
+const KEY_PIN = 'admin:pin';
+const KEY_CONTACT = 'site:contact';
 const MAX_LISTINGS = 500;
-const FAIL_LIMIT = 20;      // failed admin attempts per IP per window
-const FAIL_WINDOW = 600;    // seconds
+const FAIL_LIMIT = 20;
+const FAIL_WINDOW = 600;
+const PIN_ITER = 60000;
+
+const DEFAULT_CONTACT = { whatsapp: '201282642152', name: 'أستاذ عمرو', tagline: '' };
 
 async function load(env) {
-  const raw = await env.shatak.get(KEY);
+  const raw = await env.shatak.get(KEY_LIST);
   let d = null;
   try { d = raw ? JSON.parse(raw) : null; } catch (e) { d = null; }
   if (!d || !Array.isArray(d.listings)) d = { listings: [], updatedAt: 0 };
@@ -31,8 +38,21 @@ async function load(env) {
 
 async function save(env, d) {
   d.updatedAt = Date.now();
-  await env.shatak.put(KEY, JSON.stringify(d));
+  await env.shatak.put(KEY_LIST, JSON.stringify(d));
   return d;
+}
+
+async function contact(env) {
+  const raw = await env.shatak.get(KEY_CONTACT);
+  let c = null;
+  try { c = raw ? JSON.parse(raw) : null; } catch (e) { c = null; }
+  if (!c || typeof c !== 'object') return { ...DEFAULT_CONTACT, updatedAt: 0 };
+  return {
+    whatsapp: String(c.whatsapp || DEFAULT_CONTACT.whatsapp).slice(0, 20),
+    name: String(c.name || DEFAULT_CONTACT.name).slice(0, 60),
+    tagline: String(c.tagline || '').slice(0, 160),
+    updatedAt: Number(c.updatedAt) || 0,
+  };
 }
 
 // constant-time compare
@@ -42,6 +62,48 @@ function same(a, b) {
   let r = 0;
   for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
+}
+
+function b64(buf) {
+  let s = '';
+  const b = new Uint8Array(buf);
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s);
+}
+
+function unb64(s) {
+  const raw = atob(s);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+
+async function hashPin(pin, salt) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: salt, iterations: PIN_ITER, hash: 'SHA-256' },
+    key,
+    256
+  );
+  return b64(bits);
+}
+
+async function pinRecord(env) {
+  const raw = await env.shatak.get(KEY_PIN);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
+
+async function verifyPin(env, pin) {
+  if (typeof pin !== 'string' || !pin) return false;
+  const rec = await pinRecord(env);
+  if (!rec) return same(pin, env.ADMIN_PIN);
+  try {
+    const got = await hashPin(pin, unb64(rec.salt));
+    return same(got, rec.hash);
+  } catch (e) {
+    return false;
+  }
 }
 
 function ipOf(request) {
@@ -87,7 +149,6 @@ function clean(l) {
     desc: String(l.desc || '').slice(0, 2000),
     features: Array.isArray(l.features) ? l.features.slice(0, 20).map((f) => String(f).slice(0, 60)) : [],
   };
-  // consent metadata (owner-verified listings); never holds the owner's phone
   if (l.verifiedAt) out.verifiedAt = Number(l.verifiedAt) || 0;
   if (l.consentAt) out.consentAt = Number(l.consentAt) || 0;
   return out;
@@ -122,20 +183,66 @@ export default {
       });
     }
 
-    // ---- admin area ----
+    // public contact block — whitelisted fields only
+    if (url.pathname === '/contact' && request.method === 'GET') {
+      const c = await contact(env);
+      return new Response(JSON.stringify(c), {
+        headers: {
+          ...CORS,
+          'content-type': 'application/json; charset=utf-8',
+          'cache-control': 'public, max-age=10',
+        },
+      });
+    }
+
     if (request.method === 'POST' || request.method === 'DELETE') {
       if (await tooMany(env, ip)) return json({ ok: false, error: 'rate' }, 429);
       const body = request.method === 'POST' ? await readBody(request) : null;
       const pin = pinFrom(request, body);
-      if (!same(pin, env.ADMIN_PIN)) {
+      if (!(await verifyPin(env, pin))) {
         await noteFail(env, ip);
         return json({ ok: false, error: 'pin' }, 401);
       }
 
-      // check a PIN without writing anything
-      if (url.pathname === '/auth' && request.method === 'POST') return json({ ok: true });
+      // check a PIN; returns the live contact block so a login also refreshes it
+      if (url.pathname === '/auth' && request.method === 'POST') {
+        return json({ ok: true, contact: await contact(env) });
+      }
 
-      // upsert one listing
+      // change the PIN from inside the app: current PIN + new PIN
+      if (url.pathname === '/admin/pin' && request.method === 'POST') {
+        const next = String((body && body.newPin) || '').trim();
+        if (!/^[0-9]{4,12}$/.test(next)) return json({ ok: false, error: 'weak' }, 400);
+        if (same(next, pin)) return json({ ok: false, error: 'same' }, 400);
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const hash = await hashPin(next, salt);
+        const ver = Date.now();
+        await env.shatak.put(
+          KEY_PIN,
+          JSON.stringify({ salt: b64(salt), hash, ver, at: ver, iter: PIN_ITER })
+        );
+        return json({ ok: true, pinVersion: ver });
+      }
+
+      // contact details the app and the site read live
+      if (url.pathname === '/admin/contact' && request.method === 'POST') {
+        const cur = await contact(env);
+        const wa = String((body && body.whatsapp) || '').replace(/[^0-9]/g, '');
+        const name = String((body && body.name) || '').trim();
+        const tagline = String((body && body.tagline) || '').trim();
+        if (wa && (wa.length < 8 || wa.length > 15)) return json({ ok: false, error: 'whatsapp' }, 400);
+        if (name && name.length > 40) return json({ ok: false, error: 'name' }, 400);
+        if (tagline.length > 120) return json({ ok: false, error: 'tagline' }, 400);
+        const next = {
+          whatsapp: wa || cur.whatsapp,
+          name: name || cur.name,
+          tagline: tagline,
+          updatedAt: Date.now(),
+        };
+        await env.shatak.put(KEY_CONTACT, JSON.stringify(next));
+        return json({ ok: true, contact: next });
+      }
+
       if (url.pathname === '/listings' && request.method === 'POST') {
         const one = clean(body && body.listing ? body.listing : body);
         if (!one) return json({ ok: false, error: 'listing' }, 400);
@@ -150,7 +257,6 @@ export default {
         return json({ ok: true, id: one.id, count: d.listings.length });
       }
 
-      // delete one listing
       if (url.pathname.startsWith('/listings/') && request.method === 'DELETE') {
         const id = decodeURIComponent(url.pathname.slice('/listings/'.length));
         if (!id) return json({ ok: false, error: 'id' }, 400);
@@ -166,8 +272,7 @@ export default {
       if (url.pathname === '/publish' && request.method === 'POST') {
         const list = Array.isArray(body && body.listings) ? body.listings.slice(0, MAX_LISTINGS) : [];
         const cleaned = list.map(clean).filter(Boolean);
-        const d = { listings: cleaned, updatedAt: 0 };
-        await save(env, d);
+        await save(env, { listings: cleaned, updatedAt: 0 });
         return json({ ok: true, count: cleaned.length });
       }
     }
