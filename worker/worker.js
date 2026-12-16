@@ -268,12 +268,10 @@ export default {
         return json({ ok: true, id, removed: 1, count: d.listings.length });
       }
 
-      // legacy whole-list publish (old installed builds); authenticated, never used by the new app
-      if (url.pathname === '/publish' && request.method === 'POST') {
-        const list = Array.isArray(body && body.listings) ? body.listings.slice(0, MAX_LISTINGS) : [];
-        const cleaned = list.map(clean).filter(Boolean);
-        await save(env, { listings: cleaned, updatedAt: 0 });
-        return json({ ok: true, count: cleaned.length });
+      // the whole-list route is gone for good: it could replace or wipe the list in one call.
+      // Old installed builds get a clear error and the app moves to per-listing calls on reload.
+      if (url.pathname === '/publish') {
+        return json({ ok: false, error: 'gone', message: 'use POST /listings or DELETE /listings/:id' }, 410);
       }
     }
 
