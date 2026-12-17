@@ -28,14 +28,25 @@
   body { -webkit-user-select: none; user-select: none; }
   input, textarea { -webkit-user-select: auto; user-select: auto; }
 </style>
+<style>
+  #boot-splash{position:fixed;inset:0;background:#fff;z-index:95}
+  #boot-splash img{position:absolute;top:44.9%;left:50%;height:18.4vh;width:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 3px rgba(4,27,68,.30)) drop-shadow(0 0 1px rgba(4,27,68,.55))}
+  #boot-splash .bw{position:absolute;top:calc(44.9% + 9.2vh + 1.6vh);inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+  #boot-splash .bn{color:#041b44;font-family:Alexandria,system-ui,sans-serif;font-size:1.62vh;font-weight:500;line-height:1}
+  #boot-splash .bt{width:11.4vh;height:.36vh;min-height:2px;border-radius:2px;background:rgba(0,106,255,.16);overflow:hidden}
+  #boot-splash .bt i{display:block;width:0;height:100%;border-radius:2px;background:linear-gradient(90deg,#041b44,#006aff,#041b44);animation:bootBar .75s cubic-bezier(.35,.75,.2,1) both}
+  @keyframes bootBar{0%{width:0}to{width:100%}}
+</style>
 </head>
 <body>
+<div id="boot-splash" aria-hidden="true"><img src="assets/logo-96.png" alt=""><div class="bw"><div class="bn">بيتك يبدأ من هنا</div><div class="bt"><i></i></div></div></div>
 <div id="root"></div>
 <script src="app.js"></script>
 <script>
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
+var b=document.getElementById('boot-splash');if(b){var t=setInterval(function(){if(document.querySelector('.splash')||document.querySelector('.tabbar')){b.remove();clearInterval(t);}},60);setTimeout(function(){if(b.parentNode)b.remove();},4000);}
 </script>
 <script id="demo-marker">
 /* شقتك: كل الوحدات الحالية نماذج تجريبية. لما تنزل وحدات حقيقية، امسح البلوك ده. */

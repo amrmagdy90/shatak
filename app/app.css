@@ -84,3 +84,11 @@
 .brand-logo{background:#fff;border:1px solid rgba(0,106,255,.22);box-shadow:0 4px 12px #041b4426}
 .icon-btn{background:#f2f6ff;border-color:rgba(4,27,68,.14);color:var(--navy)}
 .icon-btn.wa{color:var(--navy)}
+/* 3.0 splash: white field, blue logo, Alexandria text, loader moving on first frame */
+.splash{background:#fff;display:block}
+.splash>img{position:absolute;top:44.9%;left:50%;height:18.4vh;width:auto;inset:auto;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(0 1px 3px rgba(4,27,68,.30)) drop-shadow(0 0 1px rgba(4,27,68,.55))}
+.splash-w{position:absolute;top:calc(44.9% + 9.2vh + 1.6vh);bottom:auto;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+.splash-name{color:#041b44;font-size:1.62vh;font-weight:500;font-family:Alexandria,system-ui,sans-serif;animation:splashRise .3s cubic-bezier(.2,.7,.3,1) both}
+.splash-name:before,.splash-name:after{display:none}
+.splash-track{width:11.4vh;height:.36vh;min-height:2px;animation:none;opacity:1}
+.splash-track i{animation:splashBar .75s cubic-bezier(.35,.75,.2,1) both}
