@@ -187,3 +187,16 @@ h2:after{background:var(--copper)}
   .hero{min-height:100svh;display:flex;align-items:center;padding:14px 0 26px}
   .hero-in{width:100%}
 }
+
+/* audit 2.9b: his rule - a logo never sits on a navy field. Header and hero go
+   white with the blue logo; navy stays as chrome (footer, bands, text, chips). */
+.top{background:#fff;border-bottom:1px solid rgba(4,27,68,.10);box-shadow:0 8px 20px -18px rgba(4,27,68,.55)}
+.top .nav a{color:var(--ink)}
+.top .nav a:hover{color:var(--copper)}
+.brand-img{height:44px;width:auto}
+.hero{background:#fff;color:var(--ink)}
+.hero h1{color:var(--teal)}
+.hero .lead{color:#24364f}
+.hero .btn-ghost{border-color:rgba(4,27,68,.22);color:var(--teal)}
+.hero .btn-ghost:hover{background:rgba(4,27,68,.05)}
+.flogo-w{font-size:19px;font-weight:700;color:#fff;letter-spacing:.02em;margin-bottom:10px}

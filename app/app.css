@@ -79,3 +79,8 @@
 @keyframes sp27Shimmer{0%{background-position:0% 0}100%{background-position:-200% 0}}
 .upd-row .upd-btn{padding:0 18px;gap:9px;min-height:38px}
 .upd-row .upd-btn .upd-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;font-size:15px;line-height:1;overflow:visible}
+/* audit 2.9b: no logo on a navy field - the app bar goes white with the blue logo */
+.app-head{background:#fff;border-bottom:1px solid rgba(4,27,68,.08);box-shadow:0 8px 18px -16px rgba(4,27,68,.6)}
+.brand-logo{background:#fff;border:1px solid rgba(0,106,255,.22);box-shadow:0 4px 12px #041b4426}
+.icon-btn{background:#f2f6ff;border-color:rgba(4,27,68,.14);color:var(--navy)}
+.icon-btn.wa{color:var(--navy)}
