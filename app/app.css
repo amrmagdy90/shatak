@@ -68,12 +68,12 @@
 .sheet-f{border-top:1px solid rgba(4,27,68,.08)}
 
 
-/* --- launch screen v2.7: variant A (navy field, white mono logo) --- */
-.splash{background:#041b44!important;background-image:radial-gradient(circle at 50% 44%,rgba(0,106,255,.30) 0%,rgba(0,106,255,.10) 34%,rgba(4,27,68,0) 62%)!important;background-repeat:no-repeat!important;gap:0!important}
-.splash img{position:absolute!important;top:45.9%!important;left:50%!important;width:46%!important;height:auto!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important;filter:brightness(0) invert(1)!important;animation:none!important}
-.splash-w{position:absolute!important;top:calc(45.9% + 20vw + 14px)!important;bottom:auto!important;inset-inline:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important}
-.splash-name{color:#eaf1ff!important;font-size:13px!important;font-weight:500!important;letter-spacing:.2px!important;animation:none!important;opacity:1!important}
+/* --- launch screen v2.8: variant B (white field, blue logo), vh-proportional so native and web match on any aspect --- */
+.splash{background:#ffffff!important;background-image:none!important;gap:0!important}
+.splash img{position:absolute!important;top:44.9%!important;left:50%!important;height:18.4vh!important;width:auto!important;max-width:none!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 1px 3px rgba(4,27,68,.30)) drop-shadow(0 0 1px rgba(4,27,68,.55))!important;animation:none!important}
+.splash-w{position:absolute!important;top:calc(44.9% + 9.2vh + 1.6vh)!important;bottom:auto!important;inset-inline:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:1.4vh!important}
+.splash-name{color:#041b44!important;font-size:1.55vh!important;font-weight:500!important;letter-spacing:.2px!important;animation:none!important;opacity:1!important}
 .splash-name:before,.splash-name:after{display:none!important}
-.splash-track{width:96px!important;height:3px!important;border-radius:2px!important;background:rgba(255,255,255,.18)!important;overflow:hidden!important;animation:none!important;opacity:1!important}
-.splash-track i{display:block!important;width:100%!important;height:100%!important;border-radius:2px!important;background:linear-gradient(90deg,#ffffff,#8fd4fd,#ffffff)!important;background-size:200% 100%!important;animation:sp27Shimmer 1.15s linear infinite!important}
+.splash-track{width:11.4vh!important;height:.36vh!important;min-height:2px!important;border-radius:2px!important;background:rgba(0,106,255,.16)!important;overflow:hidden!important;animation:none!important;opacity:1!important}
+.splash-track i{display:block!important;width:100%!important;height:100%!important;border-radius:2px!important;background:linear-gradient(90deg,#041b44,#006aff,#041b44)!important;background-size:200% 100%!important;animation:sp27Shimmer 1.15s linear infinite!important}
 @keyframes sp27Shimmer{0%{background-position:0% 0}100%{background-position:-200% 0}}

@@ -2,7 +2,7 @@
 // The app shell (index.html, app.js, app.css) is network-first so a deploy is
 // visible on the next load; hashed assets are cache-first so it stays fast.
 // The تحديث button deletes these caches and reloads, which forces a clean fetch.
-const CACHE = 'shatak-v17';
+const CACHE = 'shatak-v18';
 const CORE = ['./', './index.html', './app.css', './app.js'];
 
 self.addEventListener('install', (e) => {
