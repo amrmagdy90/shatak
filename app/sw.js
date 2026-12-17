@@ -2,7 +2,7 @@
 // The app shell (index.html, app.js, app.css) is network-first so a deploy is
 // visible on the next load; hashed assets are cache-first so it stays fast.
 // The تحديث button deletes these caches and reloads, which forces a clean fetch.
-const CACHE = 'shatak-v20';
+const CACHE = 'shatak-v14';
 const CORE = ['./', './index.html', './app.css', './app.js'];
 
 self.addEventListener('install', (e) => {
@@ -29,16 +29,16 @@ self.addEventListener('fetch', (e) => {
   const last = u.pathname.split('/').pop() || '';
 
   if (req.mode === 'navigate' || SHELL.indexOf(last) >= 0) {
+    // Instant paint from the local cache, fresh copy fetched in the background.
     e.respondWith((async () => {
-      try {
-        const res = await fetch(req, { cache: 'no-store' });
-        const c = await caches.open(CACHE);
-        c.put(req, res.clone()).catch(() => {});
-        return res;
-      } catch (err) {
-        const hit = await caches.match(req);
-        return hit || (await caches.match('./index.html')) || Response.error();
-      }
+      const c = await caches.open(CACHE);
+      const hit = await c.match(req) || (req.mode === 'navigate' ? await c.match('./index.html') : null);
+      const net = fetch(req, { cache: 'no-store' })
+        .then((res) => { if (res && res.ok) c.put(req, res.clone()).catch(() => {}); return res; })
+        .catch(() => null);
+      if (hit) { e.waitUntil(net); return hit; }
+      const res = await net;
+      return res || (await c.match('./index.html')) || Response.error();
     })());
     return;
   }
