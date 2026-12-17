@@ -69,10 +69,11 @@
 
 
 /* --- launch screen v2.7: one composition, native + web matched --- */
-.splash{background:#041b44!important;gap:0!important}
+.splash{background:#041b44!important;background-image:radial-gradient(circle at 50% 44%,rgba(0,106,255,.30) 0%,rgba(0,106,255,.12) 34%,rgba(4,27,68,0) 62%)!important;background-repeat:no-repeat!important;gap:0!important}
 .splash img{position:absolute!important;top:44%!important;left:50%!important;width:46%!important;height:auto!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important;animation:none!important}
-.splash-w{position:absolute!important;top:calc(44% + 23vw + 18px)!important;bottom:auto!important;inset-inline:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important}
+.splash-w{position:absolute!important;top:calc(44% + 20vw + 14px)!important;bottom:auto!important;inset-inline:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important}
 .splash-name{color:#8fd4fd!important;font-size:13px!important;font-weight:500!important;letter-spacing:.2px!important;animation:none!important;opacity:1!important}
 .splash-name:before,.splash-name:after{display:none!important}
 .splash-track{width:96px!important;height:3px!important;border-radius:2px!important;background:rgba(0,106,255,.18)!important;overflow:hidden!important;animation:none!important;opacity:1!important}
-.splash-track i{display:block!important;height:100%!important;border-radius:2px!important;background:linear-gradient(90deg,#006aff,#8fd4fd)!important;animation:splashBar .9s cubic-bezier(.35,.75,.2,1) both .1s!important}
+.splash-track i{display:block!important;width:100%!important;height:100%!important;border-radius:2px!important;background:linear-gradient(90deg,#006aff,#8fd4fd,#006aff)!important;background-size:200% 100%!important;animation:sp27Shimmer 1.15s linear infinite!important}
+@keyframes sp27Shimmer{0%{background-position:0% 0}100%{background-position:-200% 0}}
