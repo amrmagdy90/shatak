@@ -1,6 +1,6 @@
 {
   "id": "https://amrmagdy90.github.io/shatak/app/",
-  "name": "شقتك — اختار صح، واسكن براحتك",
+  "name": "شقتك — بيتك يبدأ من هنا",
   "short_name": "شقتك",
   "description": "شقق للبيع والإيجار في إسكندرية — شركة شقتك للتسويق العقاري",
   "lang": "ar",
@@ -13,10 +13,16 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#FFF9F0",
-  "theme_color": "#0A3A47",
+  "background_color": "#FFFFFF",
+  "theme_color": "#041B44",
   "prefer_related_applications": false,
   "icons": [
+    {
+      "src": "https://amrmagdy90.github.io/shatak/app/icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "https://amrmagdy90.github.io/shatak/app/icons/icon-192.png",
       "sizes": "192x192",
