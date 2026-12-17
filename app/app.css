@@ -77,3 +77,5 @@
 .splash-track{width:11.4vh!important;height:.36vh!important;min-height:2px!important;border-radius:2px!important;background:rgba(0,106,255,.16)!important;overflow:hidden!important;animation:none!important;opacity:1!important}
 .splash-track i{display:block!important;width:100%!important;height:100%!important;border-radius:2px!important;background:linear-gradient(90deg,#041b44,#006aff,#041b44)!important;background-size:200% 100%!important;animation:sp27Shimmer 1.15s linear infinite!important}
 @keyframes sp27Shimmer{0%{background-position:0% 0}100%{background-position:-200% 0}}
+.upd-row .upd-btn{padding:0 18px;gap:9px;min-height:38px}
+.upd-row .upd-btn .upd-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;font-size:15px;line-height:1;overflow:visible}

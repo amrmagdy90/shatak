@@ -180,3 +180,10 @@ p{margin:0 0 12px}
 :root{--teal:#041B44;--teal-d:#02143A;--copper:#006AFF;--cream:#F5F9FF;--ink:#0A1A33;--deep:#01102B;--line:rgba(4,27,68,.12);--muted:#6A7A93;--royal:#0042BA}
 body{background:radial-gradient(140% 60% at 50% 0%,#FFFFFF 0%,#F7FBFF 40%,#F2F7FF 100%)}
 h2:after{background:var(--copper)}
+
+/* audit 2.9: on a phone the navy hero fills the first screen so the page
+   never shows a bare white band under the fold. */
+@media (max-width:859px){
+  .hero{min-height:100svh;display:flex;align-items:center;padding:14px 0 26px}
+  .hero-in{width:100%}
+}
