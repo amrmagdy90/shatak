@@ -212,7 +212,7 @@ export default {
       // change the PIN from inside the app: current PIN + new PIN
       if (url.pathname === '/admin/pin' && request.method === 'POST') {
         const next = String((body && body.newPin) || '').trim();
-        if (!/^[0-9]{4,12}$/.test(next)) return json({ ok: false, error: 'weak' }, 400);
+        if (!/^[0-9]{4,20}$/.test(next)) return json({ ok: false, error: 'weak' }, 400);
         if (same(next, pin)) return json({ ok: false, error: 'same' }, 400);
         const salt = crypto.getRandomValues(new Uint8Array(16));
         const hash = await hashPin(next, salt);
