@@ -24,11 +24,13 @@
     moving = Array.prototype.slice.call(document.querySelectorAll('.unit-img img, .hero-art img'));
   }
   var ticking = false;
+  var header = document.querySelector('.top');
   function frame() {
     ticking = false;
     var y = window.pageYOffset || doc.scrollTop || 0;
     var max = (doc.scrollHeight - window.innerHeight) || 1;
     if (sp) sp.style.transform = 'scaleX(' + Math.min(y / max, 1).toFixed(4) + ')';
+    if (header) header.classList.toggle('solid', y > 40);
     if (reduce) return;
     var vh = window.innerHeight;
     for (var i = 0; i < moving.length; i++) {
