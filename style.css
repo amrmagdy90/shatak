@@ -337,3 +337,13 @@ body.uv-open{overflow:hidden}
 }
 
 section[id],[id^="units"]{scroll-margin-top:72px}
+
+/* the logo stays readable on any part of the photo: a light plate behind it,
+   the artwork itself untouched. On the scrolled (white) header it disappears. */
+.top .brand{display:inline-flex;align-items:center;border-radius:14px;padding:5px 9px;
+  background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 10px 26px -16px rgba(4,27,68,.75);
+  transition:background .25s ease,box-shadow .25s ease,padding .25s ease}
+.top .brand-img{filter:drop-shadow(0 1px 2px rgba(255,255,255,.85))}
+.top.solid .brand{background:transparent;box-shadow:none;padding:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
