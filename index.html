@@ -9,13 +9,15 @@
 <link rel="icon" href="assets/icon-512.png">
 <link rel="apple-touch-icon" href="assets/touch.png">
 <link rel="preload" href="assets/fonts/Alexandria-ar.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=29c">
+<link rel="stylesheet" href="style.css?v=30">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="شقتك">
 </head>
 <body>
+
+<div class="sp" id="sp" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap top-in">
@@ -57,10 +59,10 @@
     <div class="wrap">
       <h2 class="reveal">بنعمل إيه</h2>
       <div class="cards">
-        <article class="card reveal"><h3>بيع</h3><p>نسوّق وحدتك بصورة احترافية ونوصلها للمشتري الجاهز، بسعر السوق الحقيقي.</p></article>
-        <article class="card reveal" style="--d:.08s"><h3>شراء</h3><p>ندور معاك على شقة تناسب ميزانيتك ومنطقتك، ونراجع الورق قبل ما تدفع.</p></article>
-        <article class="card reveal" style="--d:.16s"><h3>إيجار</h3><p>إيجار سكني وإداري، بعقود واضحة وشروط مفهومة للطرفين.</p></article>
-        <article class="card reveal" style="--d:.24s"><h3>إدارة عقارات</h3><p>بندير عقارك: معاينات، صيانة، تحصيل إيجار، ومتابعة مستأجرين.</p></article>
+        <article class="card reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4a1.2 1.2 0 0 1 1.2-1.2h8a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><path d="M7.5 7.5h.01"/></svg></span><h3>بيع</h3><p>نسوّق وحدتك بصورة احترافية ونوصلها للمشتري الجاهز، بسعر السوق الحقيقي.</p></article>
+        <article class="card reveal" style="--d:.08s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg></span><h3>شراء</h3><p>ندور معاك على شقة تناسب ميزانيتك ومنطقتك، ونراجع الورق قبل ما تدفع.</p></article>
+        <article class="card reveal" style="--d:.16s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M10.9 12.1 19 4"/><path d="M16.4 4.4 19.6 7.6"/></svg></span><h3>إيجار</h3><p>إيجار سكني وإداري، بعقود واضحة وشروط مفهومة للطرفين.</p></article>
+        <article class="card reveal" style="--d:.24s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V7l7-4v18"/><path d="M11 21h9V11l-6-3.4"/><path d="M7 11h.01M7 15h.01M15 15h.01M15 18h.01"/></svg></span><h3>إدارة عقارات</h3><p>بندير عقارك: معاينات، صيانة، تحصيل إيجار، ومتابعة مستأجرين.</p></article>
       </div>
     </div>
   </section>
@@ -78,10 +80,10 @@
     <div class="wrap">
       <h2 class="reveal">لماذا شقتك</h2>
       <div class="cards">
-        <article class="card reveal"><h3>بنعرف إسكندرية</h3><p>سعر الشارع، الخدمات، والمستقبل — مش مجرد رقم على إعلان.</p></article>
-        <article class="card reveal" style="--d:.08s"><h3>شفافية في السعر</h3><p>تقولك السعر النهائي والعمولة من الأول، من غير مفاجآت.</p></article>
-        <article class="card reveal" style="--d:.16s"><h3>متابعة لحد التعاقد</h3><p>معاينة، تفاوض، ورق، وتسليم — حد واحد مسؤول عن ملفك.</p></article>
-        <article class="card reveal" style="--d:.24s"><h3>تطبيق في إيدك</h3><p>دوّر بالمنطقة والسعر، وشوف الوحدات والصور، وكلّمنا بضغطة.</p></article>
+        <article class="card reveal"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><path d="M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></span><h3>بنعرف إسكندرية</h3><p>سعر الشارع، الخدمات، والمستقبل — مش مجرد رقم على إعلان.</p></article>
+        <article class="card reveal" style="--d:.08s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-7-3-7 3V5a2 2 0 0 1 2-2Z"/><path d="M9 8h6"/><path d="M9 12h6"/></svg></span><h3>شفافية في السعر</h3><p>تقولك السعر النهائي والعمولة من الأول، من غير مفاجآت.</p></article>
+        <article class="card reveal" style="--d:.16s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/><path d="M4 21h16"/></svg></span><h3>متابعة لحد التعاقد</h3><p>معاينة، تفاوض، ورق، وتسليم — حد واحد مسؤول عن ملفك.</p></article>
+        <article class="card reveal" style="--d:.24s"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M11 18h2"/></svg></span><h3>تطبيق في إيدك</h3><p>دوّر بالمنطقة والسعر، وشوف الوحدات والصور، وكلّمنا بضغطة.</p></article>
       </div>
     </div>
   </section>
@@ -141,7 +143,7 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=30"></script>
 <script>
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });

@@ -1,8 +1,10 @@
 (function () {
+  var doc = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sp = document.getElementById('sp');
 
   // reveal on scroll
-  var items = document.querySelectorAll('.reveal');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });
   } else {
@@ -10,35 +12,38 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
   }
 
-  // counters
-  var nums = document.querySelectorAll('.num');
-  function run(el) {
-    var to = parseInt(el.getAttribute('data-to'), 10) || 0;
-    if (reduce) { el.textContent = to.toLocaleString('en-US'); return; }
-    var dur = 1500, t0 = null;
-    function step(t) {
-      if (t0 === null) t0 = t;
-      var p = Math.min((t - t0) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(to * eased).toLocaleString('en-US');
-      if (p < 1) requestAnimationFrame(step);
+  // scroll motion: a progress line under the header and photos that drift as
+  // the page moves. Only transform is written, and only for what is on screen.
+  var moving = [];
+  function collect() {
+    moving = Array.prototype.slice.call(document.querySelectorAll('.unit-img img, .hero-art img'));
+  }
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    var max = (doc.scrollHeight - window.innerHeight) || 1;
+    if (sp) sp.style.transform = 'scaleX(' + Math.min(y / max, 1).toFixed(4) + ')';
+    if (reduce) return;
+    var vh = window.innerHeight;
+    for (var i = 0; i < moving.length; i++) {
+      var el = moving[i];
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -160 || r.top > vh + 160) continue;
+      var mid = (r.top + r.height / 2) - vh / 2;
+      var t = Math.max(-1, Math.min(1, mid / vh));
+      el.style.setProperty('--py', (t * -14).toFixed(1) + 'px');
     }
-    requestAnimationFrame(step);
   }
-  if ('IntersectionObserver' in window) {
-    var io2 = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { run(e.target); io2.unobserve(e.target); }
-      });
-    }, { threshold: 0.5 });
-    nums.forEach(function (n) { io2.observe(n); });
-  } else {
-    nums.forEach(run);
-  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+
   // live units: the same shared list the app publishes to
   var API = 'https://shatak-api.need-egy.workers.dev';
   var grid = document.getElementById('unitsGrid');
@@ -47,17 +52,24 @@
     var s = (n || 0).toLocaleString('en-US');
     return s + (rent ? ' جنيه / شهر' : ' جنيه');
   }
+  // the app keeps its photos next to itself (app/photos/…), so a relative path
+  // from the API has to be resolved from the site root, not from the page.
+  function photoUrl(p) {
+    if (!p) return '';
+    if (/^(https?:|data:|blob:)/i.test(p)) return p;
+    return 'app/' + String(p).replace(/^\.?\//, '');
+  }
   function card(l, i) {
     var a = document.createElement('article');
     a.className = 'unit reveal in';
     a.style.setProperty('--d', (i * 0.08) + 's');
-    var img = (l.photos && l.photos[0]) || '';
-    var abs = /^(https?:|data:)/.test(img);
+    var img = photoUrl((l.photos && l.photos[0]) || '');
     var box = document.createElement('div');
-    box.className = 'unit-img' + (abs ? ' has-img' : ' ph-box');
-    if (abs) {
+    box.className = 'unit-img' + (img ? ' has-img' : ' ph-box');
+    if (img) {
       var im = document.createElement('img');
-      im.src = img; im.alt = ''; im.loading = 'lazy';
+      im.src = img; im.alt = l.title || ''; im.loading = 'lazy'; im.decoding = 'async';
+      im.onerror = function () { box.className = 'unit-img ph-box'; box.textContent = '[صورة الوحدة]'; };
       box.appendChild(im);
     } else {
       box.textContent = '[صورة الوحدة]';
@@ -81,10 +93,12 @@
   }
   function render(rows) {
     if (!grid) return;
-    var list = (rows || []).filter(function (l) { return l && l.status === 'published'; }).slice(0, 6);
+    var list = (rows || []).filter(function (l) { return l && l.status === 'published'; }).slice(0, 9);
     grid.innerHTML = '';
     list.forEach(function (l, i) { grid.appendChild(card(l, i)); });
     if (empty) empty.hidden = list.length > 0;
+    collect();
+    frame();
   }
   function load() {
     if (!grid || !window.fetch) return;
